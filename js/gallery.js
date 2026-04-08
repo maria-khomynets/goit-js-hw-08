@@ -85,5 +85,17 @@ const galleryItem = images
 
 galleryEl.insertAdjacentHTML('beforeend', galleryItem);
 
-galleryEl.addEventListener('click', click);
-function click() {}
+galleryEl.addEventListener('click', handleClick);
+function handleClick(event) {
+  if (event.target.nodeName === 'IMG') {
+    event.preventDefault();
+    const source = event.target.dataset.source;
+    const alt = event.target.alt;
+    console.log(source, alt);
+    const image = basicLightbox.create(`
+      <img src="${source}" width="800" height="600" alt="${alt}">
+    `);
+
+    image.show();
+  }
+}
