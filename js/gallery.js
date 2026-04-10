@@ -99,3 +99,4 @@ function handleClick(event) {
     image.show();
   }
 }
+с;
